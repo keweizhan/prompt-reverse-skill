@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prompt Reverse Demo</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #0f172a;
+            color: white;
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 12px;
+        }
+
+        input, button {
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 8px 12px;
+            background: #3b82f6;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        img {
+            max-width: 100%;
+            margin-top: 20px;
+            border-radius: 10px;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .copy-btn {
+            margin-top: 10px;
+            background: #22c55e;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>AI Prompt Reverse</h1>
+
+<form method="post" enctype="multipart/form-data">
+    <input type="file" name="image" required onchange="previewImage(event)">
+    <br>
+    <button type="submit">Generate Prompt</button>
+</form>
+
+<img id="preview" />
+
+{% if result %}
+    <div class="card">
+        <h2>Detected Type</h2>
+        <p>{{ result.type }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Stable Diffusion</h2>
+        <pre id="sd">{{ result.prompts.stable_diffusion }}</pre>
+        <button class="copy-btn" onclick="copyText('sd')">Copy</button>
+    </div>
+
+    <div class="card">
+        <h2>Midjourney</h2>
+        <pre id="mj">{{ result.prompts.midjourney }}</pre>
+        <button class="copy-btn" onclick="copyText('mj')">Copy</button>
+    </div>
+
+    <div class="card">
+        <h2>DALL·E</h2>
+        <pre id="dalle">{{ result.prompts.dalle }}</pre>
+        <button class="copy-btn" onclick="copyText('dalle')">Copy</button>
+    </div>
+{% endif %}
+
+</div>
+
+<script>
+function previewImage(event) {
+    const reader = new FileReader();
+    reader.onload = function(){
+        document.getElementById('preview').src = reader.result;
+    }
+    reader.readAsDataURL(event.target.files[0]);
+}
+
+function copyText(id) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text);
+    alert("Copied!");
+}
+</script>
+
+</body>
+</html>
